@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "apps/gateway/src",
+  "monorepo": true,
+  "root": "apps/gateway",
+  "compilerOptions": {
+    "webpack": false,
+    "tsConfigPath": "tsconfig.json"
+  },
+  "projects": {
+    "gateway":       { "type": "application", "root": "apps/gateway",       "sourceRoot": "apps/gateway/src",       "entryFile": "main" },
+    "auth-svc":      { "type": "application", "root": "apps/auth-svc",      "sourceRoot": "apps/auth-svc/src",      "entryFile": "main" },
+    "inventory-svc": { "type": "application", "root": "apps/inventory-svc", "sourceRoot": "apps/inventory-svc/src", "entryFile": "main" },
+    "orders-svc":    { "type": "application", "root": "apps/orders-svc",    "sourceRoot": "apps/orders-svc/src",    "entryFile": "main" },
+    "common":        { "type": "library",     "root": "libs/common",        "sourceRoot": "libs/common/src",        "entryFile": "index" }
+  }
+}
